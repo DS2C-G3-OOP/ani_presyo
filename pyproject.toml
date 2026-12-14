@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ani-presyo"
-version = "0.2.1"
+version = "0.2.2"
 description = "A small OOP library for analyzing farmgate and retail agricultural prices."
 readme = "README.md"
 requires-python = ">=3.10"

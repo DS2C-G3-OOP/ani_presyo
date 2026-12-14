@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="700" viewBox="0 0 1160 700" role="img" aria-labelledby="title description">
+  <title id="title">ani-presyo UML class diagram</title>
+  <desc id="description">CommoditySeries is the base class for StapleGrain and PerishableCrop. RegionalMarketBasket aggregates zero or more CommoditySeries objects.</desc>
+  <defs>
+    <style>
+      .class-box { fill: #ffffff; stroke: #344563; stroke-width: 2; }
+      .class-header { fill: #e8f0fb; }
+      .divider { stroke: #344563; stroke-width: 1.5; }
+      .relation { fill: none; stroke: #344563; stroke-width: 2; }
+      .title { fill: #172b4d; font: 700 20px Arial, sans-serif; }
+      .member { fill: #172b4d; font: 16px Arial, sans-serif; }
+      .label { fill: #344563; font: 14px Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1160" height="700" fill="#ffffff"/>
+
+  <path class="relation" d="M 195 465 V 405 H 470 V 360"/>
+  <path class="relation" d="M 565 465 V 405 H 650 V 360"/>
+  <path class="relation" d="M 760 190 L 780 535"/>
+  <path class="relation" d="M 458 360 L 470 335 L 482 360 Z" fill="#ffffff"/>
+  <path class="relation" d="M 638 360 L 650 335 L 662 360 Z" fill="#ffffff"/>
+  <path class="relation" d="M 780 535 L 790 525 L 800 535 L 790 545 Z" fill="#ffffff"/>
+  <text class="label" x="735" y="175">0..*</text>
+  <text class="label" x="804" y="540">1</text>
+
+  <g>
+    <rect class="class-box" x="340" y="50" width="420" height="310" rx="4"/>
+    <path class="class-header" d="M 344 54 H 756 V 100 H 344 Z"/>
+    <line class="divider" x1="340" y1="100" x2="760" y2="100"/>
+    <line class="divider" x1="340" y1="220" x2="760" y2="220"/>
+    <text class="title" x="550" y="81" text-anchor="middle">CommoditySeries</text>
+    <text class="member" x="360" y="128">+ name: str</text>
+    <text class="member" x="360" y="154">+ region: str</text>
+    <text class="member" x="360" y="180">+ farmgate_prices: list[float]</text>
+    <text class="member" x="360" y="206">+ retail_prices: list[float]</text>
+    <text class="member" x="360" y="250">+ clean_prices()</text>
+    <text class="member" x="360" y="276">+ compute_spreads()</text>
+    <text class="member" x="360" y="302">+ detect_spikes(threshold=0.25)</text>
+    <text class="member" x="360" y="328">+ average_retail_price()</text>
+  </g>
+
+  <g>
+    <rect class="class-box" x="40" y="465" width="310" height="170" rx="4"/>
+    <path class="class-header" d="M 44 469 H 346 V 515 H 44 Z"/>
+    <line class="divider" x1="40" y1="515" x2="350" y2="515"/>
+    <line class="divider" x1="40" y1="565" x2="350" y2="565"/>
+    <text class="title" x="195" y="496" text-anchor="middle">StapleGrain</text>
+    <text class="member" x="58" y="545">+ reference_ceiling: float</text>
+    <text class="member" x="58" y="598">+ detect_spikes() [override]</text>
+  </g>
+
+  <g>
+    <rect class="class-box" x="410" y="465" width="310" height="170" rx="4"/>
+    <path class="class-header" d="M 414 469 H 716 V 515 H 414 Z"/>
+    <line class="divider" x1="410" y1="515" x2="720" y2="515"/>
+    <line class="divider" x1="410" y1="565" x2="720" y2="565"/>
+    <text class="title" x="565" y="496" text-anchor="middle">PerishableCrop</text>
+    <text class="member" x="428" y="545">+ spoilage_factor: float</text>
+    <text class="member" x="428" y="598">+ compute_spreads() [override]</text>
+  </g>
+
+  <g>
+    <rect class="class-box" x="800" y="420" width="320" height="215" rx="4"/>
+    <path class="class-header" d="M 804 424 H 1116 V 470 H 804 Z"/>
+    <line class="divider" x1="800" y1="470" x2="1120" y2="470"/>
+    <line class="divider" x1="800" y1="520" x2="1120" y2="520"/>
+    <text class="title" x="960" y="451" text-anchor="middle">RegionalMarketBasket</text>
+    <text class="member" x="818" y="500">+ region: str</text>
+    <text class="member" x="818" y="547">+ add_commodity(item)</text>
+    <text class="member" x="818" y="573">+ average_markup_pct()</text>
+    <text class="member" x="818" y="599">+ flagged_commodities(threshold)</text>
+  </g>
+</svg>
