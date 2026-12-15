@@ -22,46 +22,8 @@ prices.
 
 ![ani-presyo UML class diagram](https://raw.githubusercontent.com/DS2C-G3-OOP/ds2c-oop-g3-finalproject/main/docs/ani-presyo-uml.svg)
 
-The SVG above is included for PyPI, which displays Markdown images but does
-not render Mermaid code blocks as diagrams. GitHub renders the Mermaid source
-below:
-
-```mermaid
-classDiagram
-    direction TB
-
-    class CommoditySeries {
-        +name: str
-        +region: str
-        +farmgate_prices: list~float~
-        +retail_prices: list~float~
-        +clean_prices()
-        +compute_spreads()
-        +detect_spikes(threshold)
-        +average_retail_price()
-    }
-
-    class StapleGrain {
-        +reference_ceiling: float
-        +detect_spikes()
-    }
-
-    class PerishableCrop {
-        +spoilage_factor: float
-        +compute_spreads()
-    }
-
-    class RegionalMarketBasket {
-        +region: str
-        +add_commodity(item)
-        +average_markup_pct()
-        +flagged_commodities(threshold)
-    }
-
-    CommoditySeries <|-- StapleGrain
-    CommoditySeries <|-- PerishableCrop
-    RegionalMarketBasket "1" o-- "0..*" CommoditySeries : contains
-```
+This static SVG ensures the class diagram is displayed as an image on both
+GitHub and PyPI.
 
 The package also provides the standalone functions
 `calculate_markup_pct()`, `format_php()`, and `summarize_commodity()`.
